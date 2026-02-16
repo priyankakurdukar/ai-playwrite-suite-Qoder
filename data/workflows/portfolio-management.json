@@ -1,0 +1,201 @@
+{
+  "name": "portfolio-management",
+  "description": "Portfolio management workflow - view holdings, analyze performance, and execute rebalancing trades",
+  "stages": [
+    {
+      "name": "Account Selection",
+      "description": "Select the client account to manage",
+      "uiElements": [
+        {
+          "name": "Account Search",
+          "selector": "[data-testid='account-search']",
+          "type": "input",
+          "required": true,
+          "dataField": "accountNumber"
+        },
+        {
+          "name": "Account Dropdown",
+          "selector": "[data-testid='account-dropdown']",
+          "type": "select",
+          "required": true,
+          "dataField": "accountNumber"
+        },
+        {
+          "name": "Account Details",
+          "selector": "[data-testid='account-details']",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "Select Account Button",
+          "selector": "[data-testid='select-account']",
+          "type": "button",
+          "required": true
+        }
+      ],
+      "glue42Interactions": [
+        {
+          "type": "context",
+          "name": "SelectedAccount",
+          "description": "Publishes the selected account to shared context",
+          "args": {
+            "accountNumber": "string",
+            "clientId": "string",
+            "accountType": "string"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Holdings View",
+      "description": "View current portfolio holdings and positions",
+      "uiElements": [
+        {
+          "name": "Holdings Table",
+          "selector": "[data-testid='holdings-table']",
+          "type": "table",
+          "required": true
+        },
+        {
+          "name": "Total Value",
+          "selector": "[data-testid='total-value']",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Cash Balance",
+          "selector": "[data-testid='cash-balance']",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Unrealized P&L",
+          "selector": "[data-testid='unrealized-pnl']",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Refresh Button",
+          "selector": "[data-testid='refresh-holdings']",
+          "type": "button",
+          "required": false
+        },
+        {
+          "name": "Export Button",
+          "selector": "[data-testid='export-holdings']",
+          "type": "button",
+          "required": false
+        }
+      ],
+      "glue42Interactions": [
+        {
+          "type": "method",
+          "name": "T42.Portfolio.GetHoldings",
+          "description": "Retrieves current holdings for the selected account",
+          "args": {
+            "accountNumber": "string"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Performance Analysis",
+      "description": "Analyze portfolio performance and allocation",
+      "uiElements": [
+        {
+          "name": "Performance Tab",
+          "selector": "[data-testid='performance-tab']",
+          "type": "button",
+          "required": true
+        },
+        {
+          "name": "Period Selector",
+          "selector": "[data-testid='period-selector']",
+          "type": "select",
+          "required": true
+        },
+        {
+          "name": "Performance Chart",
+          "selector": "[data-testid='performance-chart']",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Allocation Chart",
+          "selector": "[data-testid='allocation-chart']",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Benchmark Comparison",
+          "selector": "[data-testid='benchmark-comparison']",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "glue42Interactions": [
+        {
+          "type": "method",
+          "name": "T42.Analytics.GetPerformance",
+          "description": "Retrieves performance analytics for the portfolio",
+          "args": {
+            "accountNumber": "string",
+            "period": "string"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rebalance Execution",
+      "description": "Execute rebalancing trades to match target allocation",
+      "uiElements": [
+        {
+          "name": "Rebalance Tab",
+          "selector": "[data-testid='rebalance-tab']",
+          "type": "button",
+          "required": true
+        },
+        {
+          "name": "Target Allocation",
+          "selector": "[data-testid='target-allocation']",
+          "type": "table",
+          "required": true
+        },
+        {
+          "name": "Suggested Trades",
+          "selector": "[data-testid='suggested-trades']",
+          "type": "table",
+          "required": true
+        },
+        {
+          "name": "Execute Rebalance",
+          "selector": "[data-testid='execute-rebalance']",
+          "type": "button",
+          "required": true
+        },
+        {
+          "name": "Confirmation Dialog",
+          "selector": "[data-testid='rebalance-confirmation']",
+          "type": "modal",
+          "required": true
+        }
+      ],
+      "glue42Interactions": [
+        {
+          "type": "method",
+          "name": "T42.Trading.ExecuteRebalance",
+          "description": "Executes the rebalancing trades",
+          "args": {
+            "accountNumber": "string",
+            "trades": "array"
+          }
+        },
+        {
+          "type": "channel",
+          "name": "green",
+          "description": "Publishes rebalance execution results"
+        }
+      ]
+    }
+  ]
+}

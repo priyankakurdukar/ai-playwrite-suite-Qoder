@@ -1,0 +1,45 @@
+{
+  "name": "ai-playwright-suite",
+  "version": "1.0.0",
+  "description": "AI Agent-driven Playwright UI testing suite with Glue42 integration",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "npm run build:server && npm run build:client",
+    "build:server": "tsc",
+    "build:client": "cd client && npm run build",
+    "start": "node dist/interface/server.js",
+    "dev": "ts-node src/interface/server.ts",
+    "dev:client": "cd client && npm run dev",
+    "test": "playwright test",
+    "test:dry-run": "ts-node src/cli/dry-run.ts",
+    "test:cucumber": "cucumber-js",
+    "generate": "ts-node src/cli/generate-scenarios.ts",
+    "lint": "eslint src/**/*.ts",
+    "install:all": "npm install && cd client && npm install"
+  },
+  "dependencies": {
+    "@playwright/test": "^1.42.0",
+    "@cucumber/cucumber": "^10.3.0",
+    "@faker-js/faker": "^8.4.0",
+    "axios": "^1.6.7",
+    "express": "^4.18.2",
+    "uuid": "^9.0.0",
+    "ws": "^8.16.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.1",
+    "zod": "^3.22.4",
+    "winston": "^3.11.0",
+    "handlebars": "^4.7.8"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.11.0",
+    "@types/uuid": "^9.0.7",
+    "@types/ws": "^8.5.10",
+    "@types/cors": "^2.8.17",
+    "typescript": "^5.3.3",
+    "ts-node": "^10.9.2",
+    "eslint": "^8.56.0",
+    "concurrently": "^8.2.2"
+  }
+}

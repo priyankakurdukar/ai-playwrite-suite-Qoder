@@ -1,0 +1,197 @@
+{
+  "name": "order-entry",
+  "description": "Complete order entry workflow for trading - from instrument selection to order submission and confirmation",
+  "stages": [
+    {
+      "name": "Instrument Selection",
+      "description": "Search and select the trading instrument",
+      "uiElements": [
+        {
+          "name": "Instrument Search",
+          "selector": "[data-testid='instrument-search']",
+          "type": "input",
+          "required": true,
+          "dataField": "instrument"
+        },
+        {
+          "name": "Search Button",
+          "selector": "[data-testid='search-btn']",
+          "type": "button",
+          "required": true
+        },
+        {
+          "name": "Results Table",
+          "selector": "[data-testid='instrument-results']",
+          "type": "table",
+          "required": true
+        },
+        {
+          "name": "Select Instrument",
+          "selector": "[data-testid='select-instrument']",
+          "type": "button",
+          "required": true
+        }
+      ],
+      "glue42Interactions": [
+        {
+          "type": "context",
+          "name": "SelectedInstrument",
+          "description": "Publishes the selected instrument to a shared context for other applications",
+          "args": {
+            "ticker": "string",
+            "isin": "string",
+            "name": "string",
+            "exchange": "string"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Order Details",
+      "description": "Enter order quantity, price, type, and other parameters",
+      "uiElements": [
+        {
+          "name": "Quantity Input",
+          "selector": "[data-testid='quantity']",
+          "type": "input",
+          "required": true,
+          "dataField": "quantity"
+        },
+        {
+          "name": "Price Input",
+          "selector": "[data-testid='price']",
+          "type": "input",
+          "required": true,
+          "dataField": "price"
+        },
+        {
+          "name": "Order Type",
+          "selector": "[data-testid='order-type']",
+          "type": "select",
+          "required": true,
+          "dataField": "orderType"
+        },
+        {
+          "name": "Side (Buy)",
+          "selector": "[data-testid='side-buy']",
+          "type": "radio",
+          "required": true,
+          "dataField": "side"
+        },
+        {
+          "name": "Side (Sell)",
+          "selector": "[data-testid='side-sell']",
+          "type": "radio",
+          "required": false,
+          "dataField": "side"
+        },
+        {
+          "name": "Time in Force",
+          "selector": "[data-testid='tif']",
+          "type": "select",
+          "required": true,
+          "dataField": "timeInForce"
+        },
+        {
+          "name": "Account Selector",
+          "selector": "[data-testid='account']",
+          "type": "select",
+          "required": true,
+          "dataField": "accountNumber"
+        }
+      ],
+      "glue42Interactions": []
+    },
+    {
+      "name": "Order Validation",
+      "description": "Validate order details against trading limits and compliance rules",
+      "uiElements": [
+        {
+          "name": "Validate Button",
+          "selector": "[data-testid='validate-order']",
+          "type": "button",
+          "required": true
+        },
+        {
+          "name": "Validation Summary",
+          "selector": "[data-testid='validation-summary']",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "Error Messages",
+          "selector": "[data-testid='validation-errors']",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "Estimated Value",
+          "selector": "[data-testid='estimated-value']",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "glue42Interactions": [
+        {
+          "type": "method",
+          "name": "T42.Trading.ValidateOrder",
+          "description": "Invokes the order validation service to check limits and compliance",
+          "args": {
+            "order": "object"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Order Submission",
+      "description": "Submit the order to the trading system and receive confirmation",
+      "uiElements": [
+        {
+          "name": "Submit Button",
+          "selector": "[data-testid='submit-order']",
+          "type": "button",
+          "required": true
+        },
+        {
+          "name": "Confirmation Modal",
+          "selector": "[data-testid='confirmation-modal']",
+          "type": "modal",
+          "required": true
+        },
+        {
+          "name": "Confirm Submit",
+          "selector": "[data-testid='confirm-submit']",
+          "type": "button",
+          "required": true
+        },
+        {
+          "name": "Order ID Display",
+          "selector": "[data-testid='order-id']",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Order Status",
+          "selector": "[data-testid='order-status']",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "glue42Interactions": [
+        {
+          "type": "method",
+          "name": "T42.Trading.SubmitOrder",
+          "description": "Submits the order to the Order Management System",
+          "args": {
+            "order": "object"
+          }
+        },
+        {
+          "type": "channel",
+          "name": "red",
+          "description": "Publishes the new order to the red channel for blotter updates"
+        }
+      ]
+    }
+  ]
+}

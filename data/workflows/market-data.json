@@ -1,0 +1,259 @@
+{
+  "name": "market-data",
+  "description": "Market data workflow - search instruments, view quotes, depth of market, and configure alerts",
+  "stages": [
+    {
+      "name": "Instrument Search",
+      "description": "Search for instruments to view market data",
+      "uiElements": [
+        {
+          "name": "Search Input",
+          "selector": "[data-testid='md-search']",
+          "type": "input",
+          "required": true,
+          "dataField": "instrument"
+        },
+        {
+          "name": "Search Type",
+          "selector": "[data-testid='search-type']",
+          "type": "select",
+          "required": false
+        },
+        {
+          "name": "Search Button",
+          "selector": "[data-testid='md-search-btn']",
+          "type": "button",
+          "required": true
+        },
+        {
+          "name": "Search Results",
+          "selector": "[data-testid='md-results']",
+          "type": "table",
+          "required": true
+        },
+        {
+          "name": "Add to Watchlist",
+          "selector": "[data-testid='add-watchlist']",
+          "type": "button",
+          "required": false
+        }
+      ],
+      "glue42Interactions": [
+        {
+          "type": "method",
+          "name": "T42.MarketData.Search",
+          "description": "Searches for instruments matching the criteria",
+          "args": {
+            "query": "string",
+            "type": "string"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Quote Subscription",
+      "description": "Subscribe to real-time quotes for selected instrument",
+      "uiElements": [
+        {
+          "name": "Instrument Header",
+          "selector": "[data-testid='instrument-header']",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Bid Price",
+          "selector": "[data-testid='bid-price']",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Ask Price",
+          "selector": "[data-testid='ask-price']",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Last Price",
+          "selector": "[data-testid='last-price']",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Volume",
+          "selector": "[data-testid='volume']",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Change",
+          "selector": "[data-testid='price-change']",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Change Percent",
+          "selector": "[data-testid='price-change-pct']",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Subscribe Button",
+          "selector": "[data-testid='subscribe-quote']",
+          "type": "button",
+          "required": true
+        },
+        {
+          "name": "Unsubscribe Button",
+          "selector": "[data-testid='unsubscribe-quote']",
+          "type": "button",
+          "required": false
+        }
+      ],
+      "glue42Interactions": [
+        {
+          "type": "stream",
+          "name": "T42.MarketData.Quotes",
+          "description": "Subscribes to real-time quote stream for the instrument",
+          "args": {
+            "ticker": "string"
+          }
+        },
+        {
+          "type": "context",
+          "name": "ViewingInstrument",
+          "description": "Publishes the currently viewed instrument to shared context",
+          "args": {
+            "ticker": "string",
+            "name": "string"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Depth of Market",
+      "description": "View order book depth and market microstructure",
+      "uiElements": [
+        {
+          "name": "DOM Tab",
+          "selector": "[data-testid='dom-tab']",
+          "type": "button",
+          "required": true
+        },
+        {
+          "name": "Bid Levels",
+          "selector": "[data-testid='bid-levels']",
+          "type": "table",
+          "required": true
+        },
+        {
+          "name": "Ask Levels",
+          "selector": "[data-testid='ask-levels']",
+          "type": "table",
+          "required": true
+        },
+        {
+          "name": "Depth Chart",
+          "selector": "[data-testid='depth-chart']",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "Spread Display",
+          "selector": "[data-testid='spread']",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Aggregation Selector",
+          "selector": "[data-testid='aggregation']",
+          "type": "select",
+          "required": false
+        }
+      ],
+      "glue42Interactions": [
+        {
+          "type": "stream",
+          "name": "T42.MarketData.Depth",
+          "description": "Subscribes to depth of market updates",
+          "args": {
+            "ticker": "string",
+            "levels": "number"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Price Alerts",
+      "description": "Configure price alerts for the instrument",
+      "uiElements": [
+        {
+          "name": "Alerts Tab",
+          "selector": "[data-testid='alerts-tab']",
+          "type": "button",
+          "required": true
+        },
+        {
+          "name": "Alert Type",
+          "selector": "[data-testid='alert-type']",
+          "type": "select",
+          "required": true
+        },
+        {
+          "name": "Alert Price",
+          "selector": "[data-testid='alert-price']",
+          "type": "input",
+          "required": true,
+          "dataField": "price"
+        },
+        {
+          "name": "Alert Condition",
+          "selector": "[data-testid='alert-condition']",
+          "type": "select",
+          "required": true
+        },
+        {
+          "name": "Notification Method",
+          "selector": "[data-testid='notification-method']",
+          "type": "checkbox",
+          "required": false
+        },
+        {
+          "name": "Create Alert",
+          "selector": "[data-testid='create-alert']",
+          "type": "button",
+          "required": true
+        },
+        {
+          "name": "Active Alerts List",
+          "selector": "[data-testid='active-alerts']",
+          "type": "table",
+          "required": false
+        },
+        {
+          "name": "Delete Alert",
+          "selector": "[data-testid='delete-alert']",
+          "type": "button",
+          "required": false
+        }
+      ],
+      "glue42Interactions": [
+        {
+          "type": "method",
+          "name": "T42.Alerts.CreatePriceAlert",
+          "description": "Creates a new price alert in the alerting system",
+          "args": {
+            "ticker": "string",
+            "condition": "string",
+            "price": "number",
+            "notification": "object"
+          }
+        },
+        {
+          "type": "channel",
+          "name": "yellow",
+          "description": "Receives alert notifications on the yellow channel"
+        }
+      ]
+    }
+  ]
+}

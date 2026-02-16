@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-gray-50 text-gray-900;
+}
+
+.btn {
+  @apply px-4 py-2 rounded-md font-medium transition-colors duration-200;
+}
+
+.btn-primary {
+  @apply bg-primary-600 text-white hover:bg-primary-700;
+}
+
+.btn-secondary {
+  @apply bg-gray-200 text-gray-800 hover:bg-gray-300;
+}
+
+.btn-success {
+  @apply bg-green-600 text-white hover:bg-green-700;
+}
+
+.btn-danger {
+  @apply bg-red-600 text-white hover:bg-red-700;
+}
+
+.card {
+  @apply bg-white rounded-lg shadow-md p-6;
+}
+
+.input {
+  @apply w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent;
+}
+
+.label {
+  @apply block text-sm font-medium text-gray-700 mb-1;
+}
+
+.status-pass {
+  @apply text-green-600 bg-green-100 px-2 py-1 rounded text-sm font-medium;
+}
+
+.status-fail {
+  @apply text-red-600 bg-red-100 px-2 py-1 rounded text-sm font-medium;
+}
+
+.status-pending {
+  @apply text-yellow-600 bg-yellow-100 px-2 py-1 rounded text-sm font-medium;
+}
+
+.status-running {
+  @apply text-blue-600 bg-blue-100 px-2 py-1 rounded text-sm font-medium;
+}

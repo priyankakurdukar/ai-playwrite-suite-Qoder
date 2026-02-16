@@ -1,0 +1,252 @@
+{
+  "name": "trade-blotter",
+  "description": "Trade blotter workflow - view, filter, amend, and cancel orders",
+  "stages": [
+    {
+      "name": "Filter Configuration",
+      "description": "Configure filters to view specific orders",
+      "uiElements": [
+        {
+          "name": "Date From",
+          "selector": "[data-testid='date-from']",
+          "type": "input",
+          "required": false,
+          "dataField": "tradeDate"
+        },
+        {
+          "name": "Date To",
+          "selector": "[data-testid='date-to']",
+          "type": "input",
+          "required": false,
+          "dataField": "tradeDate"
+        },
+        {
+          "name": "Status Filter",
+          "selector": "[data-testid='status-filter']",
+          "type": "select",
+          "required": false
+        },
+        {
+          "name": "Side Filter",
+          "selector": "[data-testid='side-filter']",
+          "type": "select",
+          "required": false
+        },
+        {
+          "name": "Instrument Filter",
+          "selector": "[data-testid='instrument-filter']",
+          "type": "input",
+          "required": false,
+          "dataField": "instrument"
+        },
+        {
+          "name": "Account Filter",
+          "selector": "[data-testid='account-filter']",
+          "type": "input",
+          "required": false,
+          "dataField": "accountNumber"
+        },
+        {
+          "name": "Apply Filters",
+          "selector": "[data-testid='apply-filters']",
+          "type": "button",
+          "required": true
+        },
+        {
+          "name": "Clear Filters",
+          "selector": "[data-testid='clear-filters']",
+          "type": "button",
+          "required": false
+        }
+      ],
+      "glue42Interactions": []
+    },
+    {
+      "name": "Order View",
+      "description": "View filtered orders in the blotter",
+      "uiElements": [
+        {
+          "name": "Orders Grid",
+          "selector": "[data-testid='orders-grid']",
+          "type": "table",
+          "required": true
+        },
+        {
+          "name": "Order Count",
+          "selector": "[data-testid='order-count']",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Select Order",
+          "selector": "[data-testid='order-row']",
+          "type": "button",
+          "required": false
+        },
+        {
+          "name": "Order Details Panel",
+          "selector": "[data-testid='order-details']",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "Refresh Button",
+          "selector": "[data-testid='refresh-blotter']",
+          "type": "button",
+          "required": false
+        }
+      ],
+      "glue42Interactions": [
+        {
+          "type": "context",
+          "name": "SelectedOrder",
+          "description": "Publishes the selected order to shared context",
+          "args": {
+            "orderId": "string",
+            "ticker": "string",
+            "side": "string",
+            "quantity": "number"
+          }
+        },
+        {
+          "type": "channel",
+          "name": "red",
+          "description": "Subscribes to real-time order updates from the red channel"
+        }
+      ]
+    },
+    {
+      "name": "Order Amendment",
+      "description": "Amend an existing order",
+      "uiElements": [
+        {
+          "name": "Amend Button",
+          "selector": "[data-testid='amend-order']",
+          "type": "button",
+          "required": true
+        },
+        {
+          "name": "Amend Modal",
+          "selector": "[data-testid='amend-modal']",
+          "type": "modal",
+          "required": true
+        },
+        {
+          "name": "New Quantity",
+          "selector": "[data-testid='amend-quantity']",
+          "type": "input",
+          "required": false,
+          "dataField": "quantity"
+        },
+        {
+          "name": "New Price",
+          "selector": "[data-testid='amend-price']",
+          "type": "input",
+          "required": false,
+          "dataField": "price"
+        },
+        {
+          "name": "Confirm Amend",
+          "selector": "[data-testid='confirm-amend']",
+          "type": "button",
+          "required": true
+        },
+        {
+          "name": "Cancel Amend",
+          "selector": "[data-testid='cancel-amend']",
+          "type": "button",
+          "required": false
+        }
+      ],
+      "glue42Interactions": [
+        {
+          "type": "method",
+          "name": "T42.Trading.AmendOrder",
+          "description": "Submits order amendment to the OMS",
+          "args": {
+            "orderId": "string",
+            "amendments": "object"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Order Cancellation",
+      "description": "Cancel an existing order",
+      "uiElements": [
+        {
+          "name": "Cancel Button",
+          "selector": "[data-testid='cancel-order']",
+          "type": "button",
+          "required": true
+        },
+        {
+          "name": "Cancel Confirmation",
+          "selector": "[data-testid='cancel-confirmation']",
+          "type": "modal",
+          "required": true
+        },
+        {
+          "name": "Reason Input",
+          "selector": "[data-testid='cancel-reason']",
+          "type": "input",
+          "required": false
+        },
+        {
+          "name": "Confirm Cancel",
+          "selector": "[data-testid='confirm-cancel']",
+          "type": "button",
+          "required": true
+        },
+        {
+          "name": "Cancellation Status",
+          "selector": "[data-testid='cancel-status']",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "glue42Interactions": [
+        {
+          "type": "method",
+          "name": "T42.Trading.CancelOrder",
+          "description": "Submits order cancellation request to the OMS",
+          "args": {
+            "orderId": "string",
+            "reason": "string"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Export Data",
+      "description": "Export blotter data to various formats",
+      "uiElements": [
+        {
+          "name": "Export Button",
+          "selector": "[data-testid='export-blotter']",
+          "type": "button",
+          "required": true
+        },
+        {
+          "name": "Export Format",
+          "selector": "[data-testid='export-format']",
+          "type": "select",
+          "required": true
+        },
+        {
+          "name": "Include Columns",
+          "selector": "[data-testid='export-columns']",
+          "type": "checkbox",
+          "required": false
+        },
+        {
+          "name": "Download Button",
+          "selector": "[data-testid='download-export']",
+          "type": "button",
+          "required": true
+        }
+      ],
+      "glue42Interactions": []
+    }
+  ]
+}
